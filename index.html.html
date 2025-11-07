@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IS 694:2010 — PVC Cable Standard Easy Guide</title>
-    <!-- Poppins Font & Tailwind CSS CDN -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     
@@ -17,7 +16,7 @@
             --text-color: #343a40;
         }
         
-        /* Light Mode Defaults */
+        /* Light Mode Defaults (Ab yahi Default aur Final style hai) */
         body {
             font-family: 'Poppins', sans-serif;
             background-color: var(--bg-light);
@@ -25,28 +24,7 @@
             transition: background-color 0.3s, color 0.3s;
         }
 
-        /* Dark Mode Overrides */
-        .dark {
-            --bg-light: #1f2937;
-            --bg-card: #374151;
-            --text-color: #f3f4f6;
-        }
-        .dark body {
-            background-color: var(--bg-light);
-            color: var(--text-color);
-        }
-        .dark .card {
-            background-color: var(--bg-card);
-        }
-        .dark .section-title {
-            border-bottom-color: var(--primary);
-        }
-        .dark .hover\:bg-gray-50:hover {
-            background-color: #4b5563;
-        }
-        .dark .border-gray-200 {
-            border-color: #4b5563;
-        }
+        /* Dark Mode CSS Removed */
         
         .card {
             background-color: var(--bg-card);
@@ -87,14 +65,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             const body = document.body;
             
-            // --- Dark Mode Toggle ---
-            const toggleDarkMode = () => {
-                body.classList.toggle('dark');
-            };
-            const modeToggleBtn = document.getElementById('mode-toggle');
-            if(modeToggleBtn) {
-                modeToggleBtn.addEventListener('click', toggleDarkMode);
-            }
+            // --- Dark Mode Toggle Logic Removed ---
 
             // --- Test Modal Logic ---
             const modals = document.querySelectorAll('.test-modal');
@@ -166,40 +137,33 @@
         });
     </script>
 
-    <!-- 1. Header (Sticky) -->
-    <header class="sticky-header fixed w-full top-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+    <header class="sticky-header fixed w-full top-0 bg-white border-b border-gray-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
-                <!-- Logo -->
                 <a href="#" class="text-2xl font-bold text-primary hover:text-blue-600 transition">
                     <span class="text-secondary">FCL</span> Standards
                 </a>
 
-                <!-- Navigation Menu (Desktop) -->
                 <nav class="hidden md:flex space-x-6 text-sm font-medium">
-                    <a href="#hero" class="text-gray-600 dark:text-gray-300 hover:text-primary transition">Home</a>
-                    <a href="#types" class="text-gray-600 dark:text-gray-300 hover:text-primary transition">Cable Types</a>
-                    <a href="#construction" class="text-gray-600 dark:text-gray-300 hover:text-primary transition">Construction</a>
-                    <a href="#tests" class="text-gray-600 dark:text-gray-300 hover:text-primary transition">Testing</a>
-                    <a href="#marking" class="text-gray-600 dark:text-gray-300 hover:text-primary transition">Marking</a>
-                    <a href="#faq" class="text-gray-600 dark:text-gray-300 hover:text-primary transition">FAQ</a>
+                    <a href="#hero" class="text-gray-600 hover:text-primary transition">Home</a>
+                    <a href="#types" class="text-gray-600 hover:text-primary transition">Cable Types</a>
+                    <a href="#construction" class="text-gray-600 hover:text-primary transition">Construction</a>
+                    <a href="#tests" class="text-gray-600 hover:text-primary transition">Testing</a>
+                    <a href="#marking" class="text-gray-600 hover:text-primary transition">Marking</a>
+                    <a href="#faq" class="text-gray-600 hover:text-primary transition">FAQ</a>
                 </nav>
 
-                <!-- Actions (Download, Dark Mode) -->
-		<a href="#" 
-		   id="downloadPdf"
-		   class="hidden sm:inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-secondary hover:bg-red-700 transition">
-		   Download PDF
-		</a>
-		</div>
+                <div class="flex items-center space-x-4">
+                    <a href="is.694.2010.pdf" class="hidden sm:inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-secondary hover:bg-red-700 transition">
+                        Download PDF
+                    </a>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- Main Content Wrapper -->
     <main class="pt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <!-- 2. Hero Section (Top Banner) -->
         <section id="hero" class="py-16 sm:py-24 text-center bg-primary rounded-xl mt-4 mb-12 shadow-lg">
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
                 Understand IS 694:2010 Easily
@@ -212,213 +176,201 @@
             </a>
         </section>
 
-        <!-- 3. Section: About IS 694 (Overview) -->
         <section id="about" class="py-12">
-            <h2 class="text-3xl font-bold mb-8 text-gray-800 dark:text-gray-100 section-title pb-2 inline-block">
+            <h2 class="text-3xl font-bold mb-8 text-gray-800 section-title pb-2 inline-block">
                 What is IS 694:2010?
             </h2>
             <div class="card p-6 md:p-10">
-                <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                <p class="text-lg text-gray-700 leading-relaxed">
                     **IS 694** defines the safety and construction standards for Polyvinyl Chloride **(PVC) insulated** unsheathed and sheathed cables. These cables are used for rated voltages up to and including **450/750 V**. The standard aims to ensure that cables are safe, durable, and manufactured with proper PVC insulation and sheath materials. It ensures your electrical wiring meets the most rigorous safety requirements.
                 </p>
                 <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-                    <div class="p-4 bg-blue-50 dark:bg-blue-900 rounded-lg">
+                    <div class="p-4 bg-blue-50 rounded-lg">
                         <span class="text-3xl text-primary font-bold">⚡</span>
-                        <p class="mt-2 text-sm font-medium text-gray-700 dark:text-gray-200">Voltage up to 450/750V</p>
+                        <p class="mt-2 text-sm font-medium text-gray-700">Voltage up to 450/750V</p>
                     </div>
-                    <div class="p-4 bg-blue-50 dark:bg-blue-900 rounded-lg">
+                    <div class="p-4 bg-blue-50 rounded-lg">
                         <span class="text-3xl text-primary font-bold">🧵</span>
-                        <p class="mt-2 text-sm font-medium text-gray-700 dark:text-gray-200">Rigid or Flexible Conductor</p>
+                        <p class="mt-2 text-sm font-medium text-gray-700">Rigid or Flexible Conductor</p>
                     </div>
-                    <div class="p-4 bg-blue-50 dark:bg-blue-900 rounded-lg">
+                    <div class="p-4 bg-blue-50 rounded-lg">
                         <span class="text-3xl text-secondary font-bold">🔥</span>
-                        <p class="mt-2 text-sm font-medium text-gray-700 dark:text-gray-200">Fire Safety (FR/FR-LSH)</p>
+                        <p class="mt-2 text-sm font-medium text-gray-700">Fire Safety (FR/FR-LSH)</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4. Section: Cable Types -->
         <section id="types" class="py-12">
-            <h2 class="text-3xl font-bold mb-8 text-gray-800 dark:text-gray-100 section-title pb-2 inline-block">
+            <h2 class="text-3xl font-bold mb-8 text-gray-800 section-title pb-2 inline-block">
                 4. Key Cable Types Under IS 694
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 
-                <!-- Cable Type Cards -->
-                <div class="card p-5 bg-gray-50 dark:bg-gray-700 hover:transform hover:scale-[1.02] border-l-4 border-primary">
+                <div class="card p-5 bg-gray-50 hover:transform hover:scale-[1.02] border-l-4 border-primary">
                     <h3 class="text-xl font-semibold text-primary">Rigid Cable</h3>
-                    <p class="text-sm mt-1 text-gray-600 dark:text-gray-300">Class 1 or Class 2 Conductor.</p>
-                    <ul class="list-disc pl-5 mt-2 text-sm text-gray-700 dark:text-gray-400">
+                    <p class="text-sm mt-1 text-gray-600">Class 1 or Class 2 Conductor.</p>
+                    <ul class="list-disc pl-5 mt-2 text-sm text-gray-700">
                         <li>**Usage:** Fixed wiring, inside walls, conduits.</li>
                         <li>**Characteristic:** Less flexible, solid or stranded conductor.</li>
                     </ul>
                 </div>
 
-                <div class="card p-5 bg-gray-50 dark:bg-gray-700 hover:transform hover:scale-[1.02] border-l-4 border-primary">
+                <div class="card p-5 bg-gray-50 hover:transform hover:scale-[1.02] border-l-4 border-primary">
                     <h3 class="text-xl font-semibold text-primary">Flexible Cable / Cord</h3>
-                    <p class="text-sm mt-1 text-gray-600 dark:text-gray-300">Class 5 Conductor.</p>
-                    <ul class="list-disc pl-5 mt-2 text-sm text-gray-700 dark:text-gray-400">
+                    <p class="text-sm mt-1 text-gray-600">Class 5 Conductor.</p>
+                    <ul class="list-disc pl-5 mt-2 text-sm text-gray-700">
                         <li>**Usage:** Portable appliances, extension cords.</li>
                         <li>**Characteristic:** Highly flexible, made of many fine strands.</li>
                     </ul>
                 </div>
 
-                <div class="card p-5 bg-red-50 dark:bg-red-900 hover:transform hover:scale-[1.02] border-l-4 border-secondary">
+                <div class="card p-5 bg-red-50 hover:transform hover:scale-[1.02] border-l-4 border-secondary">
                     <h3 class="text-xl font-semibold text-secondary">FR Cable (Flame Retardant)</h3>
-                    <p class="text-sm mt-1 text-gray-600 dark:text-red-300">Fire resistant properties.</p>
-                    <ul class="list-disc pl-5 mt-2 text-sm text-gray-700 dark:text-red-400">
+                    <p class="text-sm mt-1 text-gray-600">Fire resistant properties.</p>
+                    <ul class="list-disc pl-5 mt-2 text-sm text-gray-700">
                         <li>**Benefit:** Slows the spread of fire.</li>
                         <li>**Test:** Flammability Test.</li>
                     </ul>
                 </div>
                 
-                <div class="card p-5 bg-red-50 dark:bg-red-900 hover:transform hover:scale-[1.02] border-l-4 border-secondary">
+                <div class="card p-5 bg-red-50 hover:transform hover:scale-[1.02] border-l-4 border-secondary">
                     <h3 class="text-xl font-semibold text-secondary">FR-LSH Cable (Low Smoke & Halogen)</h3>
-                    <p class="text-sm mt-1 text-gray-600 dark:text-red-300">Advanced safety over FR.</p>
-                    <ul class="list-disc pl-5 mt-2 text-sm text-gray-700 dark:text-red-400">
+                    <p class="text-sm mt-1 text-gray-600">Advanced safety over FR.</p>
+                    <ul class="list-disc pl-5 mt-2 text-sm text-gray-700">
                         <li>**Benefit:** Produces less toxic smoke and halogen gas in a fire.</li>
                         <li>**Test:** Oxygen Index (>29%) and Halogen Acid Gas Evolution (<20%).</li>
                     </ul>
                 </div>
 
-                <div class="card p-5 bg-yellow-50 dark:bg-yellow-900 hover:transform hover:scale-[1.02] border-l-4 border-yellow-600 col-span-1 md:col-span-2">
-                    <h3 class="text-xl font-semibold text-yellow-700 dark:text-yellow-300">OU / HR Cable (Outdoor & Heat Resistant)</h3>
-                    <p class="text-sm mt-1 text-gray-600 dark:text-yellow-300">Special applications.</p>
-                    <ul class="list-disc pl-5 mt-2 text-sm text-gray-700 dark:text-yellow-400">
+                <div class="card p-5 bg-yellow-50 hover:transform hover:scale-[1.02] border-l-4 border-yellow-600 col-span-1 md:col-span-2">
+                    <h3 class="text-xl font-semibold text-yellow-700">OU / HR Cable (Outdoor & Heat Resistant)</h3>
+                    <p class="text-sm mt-1 text-gray-600">Special applications.</p>
+                    <ul class="list-disc pl-5 mt-2 text-sm text-gray-700">
                         <li>**OU (Outdoor):** Passes additional ageing test.</li>
                         <li>**HR (Heat Resistant):** Conductor temperature can reach 85°C (compared to standard 70°C).</li>
                     </ul>
                 </div>
             </div>
             
-            <!-- Comparison Chart Table -->
             <div class="mt-10 card overflow-x-auto">
-                <h3 class="text-xl font-semibold p-4 border-b dark:border-gray-700 text-gray-800 dark:text-gray-100">Cable Type Comparison Chart</h3>
-                <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                    <thead class="bg-gray-50 dark:bg-gray-600">
+                <h3 class="text-xl font-semibold p-4 border-b border-gray-200 text-gray-800">Cable Type Comparison Chart</h3>
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-200 uppercase">Type</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-200 uppercase">Conductor Class</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-200 uppercase">Insulation Type</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-200 uppercase">Max Temp</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Type</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Conductor Class</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Insulation Type</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Max Temp</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50">
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-primary">Fixed Wiring</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">Class 1/2</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">Type A / Type C (HR)</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">70°C / 85°C</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Class 1/2</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Type A / Type C (HR)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">70°C / 85°C</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+                        <tr class="hover:bg-gray-50">
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-primary">Flexible Cord</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">Class 5</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">Type D / Type C (HR)</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">70°C / 85°C</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Class 5</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Type D / Type C (HR)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">70°C / 85°C</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+                        <tr class="hover:bg-gray-50">
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-secondary">FR-LSH</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">Any Class</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">FR-LSH PVC</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">70°C / 85°C</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Any Class</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">FR-LSH PVC</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">70°C / 85°C</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
-        <!-- 5. Section: Cable Construction (With Diagram) -->
         <section id="construction" class="py-12">
-            <h2 class="text-3xl font-bold mb-8 text-gray-800 dark:text-gray-100 section-title pb-2 inline-block">
+            <h2 class="text-3xl font-bold mb-8 text-gray-800 section-title pb-2 inline-block">
                 5. Cable Construction
             </h2>
             <div class="card p-6 md:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
                 
-                <!-- Diagram (Simple SVG/CSS Representation) -->
                 <div class="flex flex-col items-center justify-center space-y-4">
                     <div class="w-full max-w-xs h-32 relative group">
-                        <!-- Sheath (Outer) -->
-                        <div class="absolute inset-0 m-2 bg-gray-400 dark:bg-gray-600 rounded-full flex items-center justify-center p-2 cursor-pointer transition duration-300" title="Sheath: PVC Compound (ST1/ST2/ST3) - Provides mechanical protection and chemical resistance.">
+                        <div class="absolute inset-0 m-2 bg-gray-400 rounded-full flex items-center justify-center p-2 cursor-pointer transition duration-300" title="Sheath: PVC Compound (ST1/ST2/ST3) - Provides mechanical protection and chemical resistance.">
                             <span class="text-xs text-white font-bold">Sheath</span>
                         </div>
-                        <!-- Insulation (Middle) -->
                         <div class="absolute inset-0 m-4 bg-primary rounded-full flex items-center justify-center p-2 cursor-pointer transition duration-300" title="Insulation: PVC Compound (Type A/C/D) - Prevents electrical leakage between conductors or to earth. Thickness is critical.">
                             <span class="text-xs text-white font-bold">Insulation</span>
                         </div>
-                        <!-- Conductor (Core) -->
                         <div class="absolute inset-0 m-8 bg-yellow-300 rounded-full flex items-center justify-center p-2 cursor-pointer transition duration-300" title="Conductor: Copper/Aluminium (Class 1/2/5) - Carries the electric current. Resistance checked at 20°C.">
                             <span class="text-xs text-gray-800 font-bold">Conductor</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Explanations -->
                 <div class="space-y-4">
-                    <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100">Layers and Their Purpose</h3>
-                    <div class="p-3 border rounded-lg hover:border-primary dark:hover:border-primary transition">
+                    <h3 class="text-xl font-semibold text-gray-800">Layers and Their Purpose</h3>
+                    <div class="p-3 border rounded-lg hover:border-primary transition">
                         <h4 class="font-bold text-lg text-primary">1. Conductor</h4>
-                        <p class="text-sm text-gray-600 dark:text-gray-300">The core part that carries the current. It can be made of copper or aluminium. Its electrical resistance must conform to **IS 8130**.</p>
+                        <p class="text-sm text-gray-600">The core part that carries the current. It can be made of copper or aluminium. Its electrical resistance must conform to **IS 8130**.</p>
                     </div>
-                    <div class="p-3 border rounded-lg hover:border-primary dark:hover:border-primary transition">
+                    <div class="p-3 border rounded-lg hover:border-primary transition">
                         <h4 class="font-bold text-lg text-primary">2. Insulation</h4>
-                        <p class="text-sm text-gray-600 dark:text-gray-300">Made of PVC compound (Type A, C, or D). Its function is to prevent short circuits and electrical leakage between conductors.</p>
+                        <p class="text-sm text-gray-600">Made of PVC compound (Type A, C, or D). Its function is to prevent short circuits and electrical leakage between conductors.</p>
                     </div>
-                    <div class="p-3 border rounded-lg hover:border-primary dark:hover:border-primary transition">
+                    <div class="p-3 border rounded-lg hover:border-primary transition">
                         <h4 class="font-bold text-lg text-primary">3. Sheath (Outer Covering)</h4>
-                        <p class="text-sm text-gray-600 dark:text-gray-300">The outer PVC layer (Type ST1, ST2, or ST3). It protects the cable from mechanical damage, moisture, and the external environment.</p>
+                        <p class="text-sm text-gray-600">The outer PVC layer (Type ST1, ST2, or ST3). It protects the cable from mechanical damage, moisture, and the external environment.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 6. Section: Tests Explained (Interactive Cards) -->
         <section id="tests" class="py-12">
-            <h2 class="text-3xl font-bold mb-8 text-gray-800 dark:text-gray-100 section-title pb-2 inline-block">
+            <h2 class="text-3xl font-bold mb-8 text-gray-800 section-title pb-2 inline-block">
                 6. Key Tests Explained
             </h2>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
                 
-                <button data-target="modal-hv" class="test-card card p-5 text-center cursor-pointer hover:shadow-xl hover:transform hover:-translate-y-1 bg-white dark:bg-gray-700">
+                <button data-target="modal-hv" class="test-card card p-5 text-center cursor-pointer hover:shadow-xl hover:transform hover:-translate-y-1 bg-white">
                     <span class="text-3xl text-primary block">🔌</span>
-                    <p class="mt-2 font-semibold">High Voltage Test</p>
-                    <p class="text-xs text-gray-500 dark:text-gray-400">Insulation capacity</p>
+                    <p class="mt-2 font-semibold text-gray-900">High Voltage Test</p>
+                    <p class="text-xs text-gray-500">Insulation capacity</p>
                 </button>
-                <button data-target="modal-spark" class="test-card card p-5 text-center cursor-pointer hover:shadow-xl hover:transform hover:-translate-y-1 bg-white dark:bg-gray-700">
+                <button data-target="modal-spark" class="test-card card p-5 text-center cursor-pointer hover:shadow-xl hover:transform hover:-translate-y-1 bg-white">
                     <span class="text-3xl text-primary block">⚡</span>
-                    <p class="mt-2 font-semibold">Spark Test</p>
-                    <p class="text-xs text-gray-500 dark:text-gray-400">Continuous production check</p>
+                    <p class="mt-2 font-semibold text-gray-900">Spark Test</p>
+                    <p class="text-xs text-gray-500">Continuous production check</p>
                 </button>
-                <button data-target="modal-flame" class="test-card card p-5 text-center cursor-pointer hover:shadow-xl hover:transform hover:-translate-y-1 bg-white dark:bg-gray-700">
+                <button data-target="modal-flame" class="test-card card p-5 text-center cursor-pointer hover:shadow-xl hover:transform hover:-translate-y-1 bg-white">
                     <span class="text-3xl text-secondary block">🔥</span>
-                    <p class="mt-2 font-semibold">Flammability Test</p>
-                    <p class="text-xs text-gray-500 dark:text-gray-400">Fire resistance</p>
+                    <p class="mt-2 font-semibold text-gray-900">Flammability Test</p>
+                    <p class="text-xs text-gray-500">Fire resistance</p>
                 </button>
-                <button data-target="modal-insulation" class="test-card card p-5 text-center cursor-pointer hover:shadow-xl hover:transform hover:-translate-y-1 bg-white dark:bg-gray-700">
+                <button data-target="modal-insulation" class="test-card card p-5 text-center cursor-pointer hover:shadow-xl hover:transform hover:-translate-y-1 bg-white">
                     <span class="text-3xl text-accent block">🧪</span>
-                    <p class="mt-2 font-semibold">Insulation Resistance</p>
-                    <p class="text-xs text-gray-500 dark:text-gray-400">Leakage prevention</p>
+                    <p class="mt-2 font-semibold text-gray-900">Insulation Resistance</p>
+                    <p class="text-xs text-gray-500">Leakage prevention</p>
                 </button>
-                <button data-target="modal-ageing" class="test-card card p-5 text-center cursor-pointer hover:shadow-xl hover:transform hover:-translate-y-1 bg-white dark:bg-gray-700">
+                <button data-target="modal-ageing" class="test-card card p-5 text-center cursor-pointer hover:shadow-xl hover:transform hover:-translate-y-1 bg-white">
                     <span class="text-3xl text-accent block">🌡️</span>
-                    <p class="mt-2 font-semibold">Heat & Ageing Test</p>
-                    <p class="text-xs text-gray-500 dark:text-gray-400">Lifetime integrity check</p>
+                    <p class="mt-2 font-semibold text-gray-900">Heat & Ageing Test</p>
+                    <p class="text-xs text-gray-500">Lifetime integrity check</p>
                 </button>
-                <button data-target="modal-smoke" class="test-card card p-5 text-center cursor-pointer hover:shadow-xl hover:transform hover:-translate-y-1 bg-white dark:bg-gray-700">
+                <button data-target="modal-smoke" class="test-card card p-5 text-center cursor-pointer hover:shadow-xl hover:transform hover:-translate-y-1 bg-white">
                     <span class="text-3xl text-secondary block">💨</span>
-                    <p class="mt-2 font-semibold">Smoke Evaluation</p>
-                    <p class="text-xs text-gray-500 dark:text-gray-400">For FR-LSH cables</p>
+                    <p class="mt-2 font-semibold text-gray-900">Smoke Evaluation</p>
+                    <p class="text-xs text-gray-500">For FR-LSH cables</p>
                 </button>
             </div>
         </section>
 
-        <!-- 7. Section: Core Identification (Color Guide) -->
         <section id="colors" class="py-12">
-            <h2 class="text-3xl font-bold mb-8 text-gray-800 dark:text-gray-100 section-title pb-2 inline-block">
+            <h2 class="text-3xl font-bold mb-8 text-gray-800 section-title pb-2 inline-block">
                 7. Core Identification Color Guide
             </h2>
             <div class="card overflow-x-auto p-6">
-                <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-primary text-white">
                         <tr>
                             <th class="px-6 py-3 text-left text-xs font-medium uppercase">Purpose</th>
@@ -427,229 +379,210 @@
                             <th class="px-6 py-3 text-left text-xs font-medium uppercase">AC / DC (Polarity)</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50">
                             <td class="px-6 py-4 whitespace-nowrap font-semibold">Phase 1</td>
-                            <td class="px-6 py-4 whitespace-nowrap"><span class="inline-block w-4 h-4 bg-red-600 rounded-full mr-2"></span>Red</td>
-                            <td class="px-6 py-4 whitespace-nowrap">L1 / L</td>
-                            <td class="px-6 py-4 whitespace-nowrap">—</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900"><span class="inline-block w-4 h-4 bg-red-600 rounded-full mr-2"></span>Red</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">L1 / L</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">—</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+                        <tr class="hover:bg-gray-50">
                             <td class="px-6 py-4 whitespace-nowrap font-semibold">Phase 2</td>
-                            <td class="px-6 py-4 whitespace-nowrap"><span class="inline-block w-4 h-4 bg-yellow-400 rounded-full mr-2"></span>Yellow</td>
-                            <td class="px-6 py-4 whitespace-nowrap">L2</td>
-                            <td class="px-6 py-4 whitespace-nowrap">—</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900"><span class="inline-block w-4 h-4 bg-yellow-400 rounded-full mr-2"></span>Yellow</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">L2</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">—</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+                        <tr class="hover:bg-gray-50">
                             <td class="px-6 py-4 whitespace-nowrap font-semibold">Phase 3</td>
-                            <td class="px-6 py-4 whitespace-nowrap"><span class="inline-block w-4 h-4 bg-blue-600 rounded-full mr-2"></span>Blue</td>
-                            <td class="px-6 py-4 whitespace-nowrap">L3</td>
-                            <td class="px-6 py-4 whitespace-nowrap">—</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900"><span class="inline-block w-4 h-4 bg-blue-600 rounded-full mr-2"></span>Blue</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">L3</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">—</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+                        <tr class="hover:bg-gray-50">
                             <td class="px-6 py-4 whitespace-nowrap font-semibold">Neutral</td>
-                            <td class="px-6 py-4 whitespace-nowrap"><span class="inline-block w-4 h-4 bg-black rounded-full mr-2"></span>Black / Grey</td>
-                            <td class="px-6 py-4 whitespace-nowrap">N</td>
-                            <td class="px-6 py-4 whitespace-nowrap">Negative (-)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900"><span class="inline-block w-4 h-4 bg-black rounded-full mr-2"></span>Black / Grey</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">N</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">Negative (-)</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+                        <tr class="hover:bg-gray-50">
                             <td class="px-6 py-4 whitespace-nowrap font-semibold text-accent">Earth</td>
-                            <td class="px-6 py-4 whitespace-nowrap"><span class="inline-block w-4 h-4 rounded-full mr-2" style="background: repeating-linear-gradient(45deg, yellow, yellow 5px, green 5px, green 10px);"></span>Yellow/Green</td>
-                            <td class="px-6 py-4 whitespace-nowrap">PE / ECC</td>
-                            <td class="px-6 py-4 whitespace-nowrap">—</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900"><span class="inline-block w-4 h-4 rounded-full mr-2" style="background: repeating-linear-gradient(45deg, yellow, yellow 5px, green 5px, green 10px);"></span>Yellow/Green</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">PE / ECC</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">—</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
-        <!-- 8. Section: Marking & BIS Code -->
         <section id="marking" class="py-12">
-            <h2 class="text-3xl font-bold mb-8 text-gray-800 dark:text-gray-100 section-title pb-2 inline-block">
+            <h2 class="text-3xl font-bold mb-8 text-gray-800 section-title pb-2 inline-block">
                 8. Cable Marking
             </h2>
             <div class="card p-6 md:p-10 space-y-4">
                 <p class="text-lg font-semibold text-primary">The following information must be printed or embossed on the cable sheath for identification (at maximum 1m intervals):</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-gray-700 dark:text-gray-300">
-                    <div class="flex items-center space-x-2 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"><span class="text-xl">✅</span><p>**Standard Reference:** IS 694 (with Standard Mark)</p></div>
-                    <div class="flex items-center space-x-2 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"><span class="text-xl">🏭</span><p>**Manufacturer's Name:** Trademark or Brand Name</p></div>
-                    <div class="flex items-center space-x-2 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"><span class="text-xl">📏</span><p>**Size & Cores:** E.g., 1.5 sq. mm 3 Core</p></div>
-                    <div class="flex items-center space-x-2 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"><span class="text-xl">⚡</span><p>**Voltage Rating:** 450/750 V</p></div>
-                    <div class="flex items-center space-x-2 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"><span class="text-xl">🔥</span><p>**Category:** FR, FR-LSH, or OU (Outdoor Use)</p></div>
-                    <div class="flex items-center space-x-2 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"><span class="text-xl">📅</span><p>**Year of Manufacture**</p></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-gray-700">
+                    <div class="flex items-center space-x-2 p-3 bg-gray-50 rounded-lg"><span class="text-xl">✅</span><p>**Standard Reference:** IS 694 (with Standard Mark)</p></div>
+                    <div class="flex items-center space-x-2 p-3 bg-gray-50 rounded-lg"><span class="text-xl">🏭</span><p>**Manufacturer's Name:** Trademark or Brand Name</p></div>
+                    <div class="flex items-center space-x-2 p-3 bg-gray-50 rounded-lg"><span class="text-xl">📏</span><p>**Size & Cores:** E.g., 1.5 sq. mm 3 Core</p></div>
+                    <div class="flex items-center space-x-2 p-3 bg-gray-50 rounded-lg"><span class="text-xl">⚡</span><p>**Voltage Rating:** 450/750 V</p></div>
+                    <div class="flex items-center space-x-2 p-3 bg-gray-50 rounded-lg"><span class="text-xl">🔥</span><p>**Category:** FR, FR-LSH, or OU (Outdoor Use)</p></div>
+                    <div class="flex items-center space-x-2 p-3 bg-gray-50 rounded-lg"><span class="text-xl">📅</span><p>**Year of Manufacture**</p></div>
                 </div>
 
-                <div class="mt-6 p-4 border-l-4 border-accent bg-green-50 dark:bg-green-900 rounded-lg">
-                    <h4 class="font-bold text-lg text-accent dark:text-green-300">BIS Certification Marking</h4>
-                    <p class="text-sm text-gray-700 dark:text-gray-300">The use of the **Standard Mark (ISI Mark)** on the cable indicates that the cable complies with the quality standards set by the Bureau of Indian Standards (BIS).</p>
+                <div class="mt-6 p-4 border-l-4 border-accent bg-green-50 rounded-lg">
+                    <h4 class="font-bold text-lg text-accent">BIS Certification Marking</h4>
+                    <p class="text-sm text-gray-700">The use of the **Standard Mark (ISI Mark)** on the cable indicates that the cable complies with the quality standards set by the Bureau of Indian Standards (BIS).</p>
                 </div>
             </div>
         </section>
 
-        <!-- 9. Section: Quick Reference Chart -->
         <section id="reference" class="py-12">
-            <h2 class="text-3xl font-bold mb-8 text-gray-800 dark:text-gray-100 section-title pb-2 inline-block">
+            <h2 class="text-3xl font-bold mb-8 text-gray-800 section-title pb-2 inline-block">
                 9. Quick Reference Chart
             </h2>
             <div class="card overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
-                    <thead class="bg-gray-50 dark:bg-gray-600">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-200 uppercase">Application</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-200 uppercase">Recommended Type</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-200 uppercase">Min. Size (Home)</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-200 uppercase">Temperature Grade</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Application</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Recommended Type</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Min. Size (Home)</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Temperature Grade</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
-                            <td class="px-6 py-4 whitespace-nowrap font-medium">General Domestic Wiring</td>
-                            <td class="px-6 py-4 whitespace-nowrap">FR (Flame Retardant)</td>
-                            <td class="px-6 py-4 whitespace-nowrap">1.5 mm²</td>
-                            <td class="px-6 py-4 whitespace-nowrap">70°C</td>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">General Domestic Wiring</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">FR (Flame Retardant)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">1.5 mm²</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">70°C</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
-                            <td class="px-6 py-4 whitespace-nowrap font-medium">High-Risk Industrial Areas</td>
-                            <td class="px-6 py-4 whitespace-nowrap">FR-LSH (Low Smoke)</td>
-                            <td class="px-6 py-4 whitespace-nowrap">2.5 mm² or higher</td>
-                            <td class="px-6 py-4 whitespace-nowrap">85°C (HR)</td>
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">High-Risk Industrial Areas</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">FR-LSH (Low Smoke)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">2.5 mm² or higher</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">85°C (HR)</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
-                            <td class="px-6 py-4 whitespace-nowrap font-medium">AC/Geyser Line</td>
-                            <td class="px-6 py-4 whitespace-nowrap">FR/FR-LSH</td>
-                            <td class="px-6 py-4 whitespace-nowrap">4.0 mm²</td>
-                            <td class="px-6 py-4 whitespace-nowrap">70°C</td>
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">AC/Geyser Line</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">FR/FR-LSH</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">4.0 mm²</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">70°C</td>
                         </tr>
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
-                            <td class="px-6 py-4 whitespace-nowrap font-medium">Outdoor Lighting/Pumps</td>
-                            <td class="px-6 py-4 whitespace-nowrap">OU (Outdoor Use)</td>
-                            <td class="px-6 py-4 whitespace-nowrap">4.0 mm²</td>
-                            <td class="px-6 py-4 whitespace-nowrap">70°C</td>
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">Outdoor Lighting/Pumps</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">OU (Outdoor Use)</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">4.0 mm²</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-gray-900">70°C</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
-        <!-- 10. Section: FAQ (Accordion format) -->
         <section id="faq" class="py-12">
-            <h2 class="text-3xl font-bold mb-8 text-gray-800 dark:text-gray-100 section-title pb-2 inline-block">
+            <h2 class="text-3xl font-bold mb-8 text-gray-800 section-title pb-2 inline-block">
                 10. Frequently Asked Questions (FAQ)
             </h2>
             <div class="card p-6 space-y-4">
                 
-                <!-- FAQ Item 1 -->
-                <div class="border-b dark:border-gray-700">
-                    <button class="faq-header flex justify-between items-center w-full py-4 text-left font-semibold text-lg text-primary hover:text-blue-600 dark:text-blue-300 dark:hover:text-blue-400">
+                <div class="border-b border-gray-200">
+                    <button class="faq-header flex justify-between items-center w-full py-4 text-left font-semibold text-lg text-primary hover:text-blue-600">
                         What does IS 694 stand for?
                         <span class="accordion-icon text-xl">&#9650;</span>
                     </button>
                     <div class="faq-content overflow-hidden max-h-0 py-0 transition-all duration-500 ease-in-out">
-                        <p class="pb-4 text-gray-600 dark:text-gray-300">IS 694 is a standard set by the Bureau of Indian Standards (BIS) detailing the construction and safety requirements for PVC insulated wires and cables (up to 450/750V).</p>
+                        <p class="pb-4 text-gray-600">IS 694 is a standard set by the Bureau of Indian Standards (BIS) detailing the construction and safety requirements for PVC insulated wires and cables (up to 450/750V).</p>
                     </div>
                 </div>
 
-                <!-- FAQ Item 2 -->
-                <div class="border-b dark:border-gray-700">
-                    <button class="faq-header flex justify-between items-center w-full py-4 text-left font-semibold text-lg text-primary hover:text-blue-600 dark:text-blue-300 dark:hover:text-blue-400">
+                <div class="border-b border-gray-200">
+                    <button class="faq-header flex justify-between items-center w-full py-4 text-left font-semibold text-lg text-primary hover:text-blue-600">
                         Which wire is better for home: FR or FR-LSH?
                         <span class="accordion-icon text-xl">&#9650;</span>
                     </button>
                     <div class="faq-content overflow-hidden max-h-0 py-0 transition-all duration-500 ease-in-out">
-                        <p class="pb-4 text-gray-600 dark:text-gray-300">FR-LSH (Flame Retardant Low Smoke & Halogen) is superior. While FR prevents fire spread, FR-LSH generates significantly less harmful smoke and gases in a fire, making evacuation safer.</p>
+                        <p class="pb-4 text-gray-600">FR-LSH (Flame Retardant Low Smoke & Halogen) is superior. While FR prevents fire spread, FR-LSH generates significantly less harmful smoke and gases in a fire, making evacuation safer.</p>
                     </div>
                 </div>
 
-                <!-- FAQ Item 3 -->
-                <div class="border-b dark:border-gray-700">
-                    <button class="faq-header flex justify-between items-center w-full py-4 text-left font-semibold text-lg text-primary hover:text-blue-600 dark:text-blue-300 dark:hover:text-blue-400">
+                <div class="border-b border-gray-200">
+                    <button class="faq-header flex justify-between items-center w-full py-4 text-left font-semibold text-lg text-primary hover:text-blue-600">
                         Why is ISI marking mandatory?
                         <span class="accordion-icon text-xl">&#9650;</span>
                     </button>
                     <div class="faq-content overflow-hidden max-h-0 py-0 transition-all duration-500 ease-in-out">
-                        <p class="pb-4 text-gray-600 dark:text-gray-300">ISI marking is mandatory for electric wires to ensure product safety and quality. The ISI mark signifies that the product has passed all the necessary quality and safety tests under the IS 694 standard.</p>
+                        <p class="pb-4 text-gray-600">ISI marking is mandatory for electric wires to ensure product safety and quality. The ISI mark signifies that the product has passed all the necessary quality and safety tests under the IS 694 standard.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Modals for Tests (Hidden by default) -->
-        <div id="modal-hv" class="test-modal hidden fixed inset-0 bg-black bg-opacity-50 dark:bg-opacity-75 flex items-center justify-center p-4">
-            <div class="bg-white dark:bg-gray-800 rounded-lg max-w-lg w-full p-6 relative">
-                <button class="modal-close absolute top-3 right-3 text-gray-600 dark:text-gray-300 hover:text-secondary text-2xl">&times;</button>
+        <div id="modal-hv" class="test-modal hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-lg max-w-lg w-full p-6 relative">
+                <button class="modal-close absolute top-3 right-3 text-gray-600 hover:text-secondary text-2xl">&times;</button>
                 <h3 class="text-2xl font-bold text-primary mb-3">🔌 High Voltage Test</h3>
-                <p class="text-gray-700 dark:text-gray-300">Measures the electrical strength of the cable's insulation, ensuring the cable will not fail at the rated voltage.</p>
-                <div class="mt-4 p-3 bg-blue-50 dark:bg-blue-900 rounded-md text-sm font-mono text-primary dark:text-blue-300">**Standard:** Must withstand 3 kV (rms) or 7.2 kV (DC) for 5 minutes without breakdown.</div>
+                <p class="text-gray-700">Measures the electrical strength of the cable's insulation, ensuring the cable will not fail at the rated voltage.</p>
+                <div class="mt-4 p-3 bg-blue-50 rounded-md text-sm font-mono text-primary">**Standard:** Must withstand 3 kV (rms) or 7.2 kV (DC) for 5 minutes without breakdown.</div>
             </div>
         </div>
 
-        <div id="modal-spark" class="test-modal hidden fixed inset-0 bg-black bg-opacity-50 dark:bg-opacity-75 flex items-center justify-center p-4">
-            <div class="bg-white dark:bg-gray-800 rounded-lg max-w-lg w-full p-6 relative">
-                <button class="modal-close absolute top-3 right-3 text-gray-600 dark:text-gray-300 hover:text-secondary text-2xl">&times;</button>
+        <div id="modal-spark" class="test-modal hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-lg max-w-lg w-full p-6 relative">
+                <button class="modal-close absolute top-3 right-3 text-gray-600 hover:text-secondary text-2xl">&times;</button>
                 <h3 class="text-2xl font-bold text-primary mb-3">⚡ Spark Test</h3>
-                <p class="text-gray-700 dark:text-gray-300">Used during continuous production to detect pinholes or faults in the insulation layer. This is a routine test.</p>
-                <div class="mt-4 p-3 bg-blue-50 dark:bg-blue-900 rounded-md text-sm font-mono text-primary dark:text-blue-300">**Standard:** Voltage ranging from 6 kV to 25 kV is applied, depending on insulation thickness.</div>
+                <p class="text-gray-700">Used during continuous production to detect pinholes or faults in the insulation layer. This is a routine test.</p>
+                <div class="mt-4 p-3 bg-blue-50 rounded-md text-sm font-mono text-primary">**Standard:** Voltage ranging from 6 kV to 25 kV is applied, depending on insulation thickness.</div>
             </div>
         </div>
 
-        <div id="modal-flame" class="test-modal hidden fixed inset-0 bg-black bg-opacity-50 dark:bg-opacity-75 flex items-center justify-center p-4">
-            <div class="bg-white dark:bg-gray-800 rounded-lg max-w-lg w-full p-6 relative">
-                <button class="modal-close absolute top-3 right-3 text-gray-600 dark:text-gray-300 hover:text-secondary text-2xl">&times;</button>
+        <div id="modal-flame" class="test-modal hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-lg max-w-lg w-full p-6 relative">
+                <button class="modal-close absolute top-3 right-3 text-gray-600 hover:text-secondary text-2xl">&times;</button>
                 <h3 class="text-2xl font-bold text-secondary mb-3">🔥 Flammability Test</h3>
-                <p class="text-gray-700 dark:text-gray-300">Checks how long the cable continues to burn after the flame source is removed. Essential for FR and FR-LSH cables.</p>
-                <div class="mt-4 p-3 bg-red-50 dark:bg-red-900 rounded-md text-sm font-mono text-secondary dark:text-red-300">**Standard:** Burning duration must not exceed 60 seconds after the flame is removed.</div>
+                <p class="text-gray-700">Checks how long the cable continues to burn after the flame source is removed. Essential for FR and FR-LSH cables.</p>
+                <div class="mt-4 p-3 bg-red-50 rounded-md text-sm font-mono text-secondary">**Standard:** Burning duration must not exceed 60 seconds after the flame is removed.</div>
             </div>
         </div>
 
-        <div id="modal-insulation" class="test-modal hidden fixed inset-0 bg-black bg-opacity-50 dark:bg-opacity-75 flex items-center justify-center p-4">
-            <div class="bg-white dark:bg-gray-800 rounded-lg max-w-lg w-full p-6 relative">
-                <button class="modal-close absolute top-3 right-3 text-gray-600 dark:text-gray-300 hover:text-secondary text-2xl">&times;</button>
+        <div id="modal-insulation" class="test-modal hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-lg max-w-lg w-full p-6 relative">
+                <button class="modal-close absolute top-3 right-3 text-gray-600 hover:text-secondary text-2xl">&times;</button>
                 <h3 class="text-2xl font-bold text-accent mb-3">🧪 Insulation Resistance</h3>
-                <p class="text-gray-700 dark:text-gray-300">Measures the quality of the insulation to ensure minimal current leakage.</p>
-                <div class="mt-4 p-3 bg-green-50 dark:bg-green-900 rounded-md text-sm font-mono text-accent dark:text-green-300">**Standard:** Conforms to IS 5831. A higher reading indicates better insulation quality.</div>
+                <p class="text-gray-700">Measures the quality of the insulation to ensure minimal current leakage.</p>
+                <div class="mt-4 p-3 bg-green-50 rounded-md text-sm font-mono text-accent">**Standard:** Conforms to IS 5831. A higher reading indicates better insulation quality.</div>
             </div>
         </div>
         
-        <div id="modal-ageing" class="test-modal hidden fixed inset-0 bg-black bg-opacity-50 dark:bg-opacity-75 flex items-center justify-center p-4">
-            <div class="bg-white dark:bg-gray-800 rounded-lg max-w-lg w-full p-6 relative">
-                <button class="modal-close absolute top-3 right-3 text-gray-600 dark:text-gray-300 hover:text-secondary text-2xl">&times;</button>
+        <div id="modal-ageing" class="test-modal hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-lg max-w-lg w-full p-6 relative">
+                <button class="modal-close absolute top-3 right-3 text-gray-600 hover:text-secondary text-2xl">&times;</button>
                 <h3 class="text-2xl font-bold text-accent mb-3">🌡️ Heat & Ageing Test</h3>
-                <p class="text-gray-700 dark:text-gray-300">Checks the effect of heat over time on the cable's mechanical and electrical properties. Additional testing is done for Outdoor (OU) cables.</p>
-                <div class="mt-4 p-3 bg-green-50 dark:bg-green-900 rounded-md text-sm font-mono text-accent dark:text-green-300">**Standard:** Tensile strength and elongation after ageing must meet IS 5831 requirements.</div>
+                <p class="text-gray-700">Checks the effect of heat over time on the cable's mechanical and electrical properties. Additional testing is done for Outdoor (OU) cables.</p>
+                <div class="mt-4 p-3 bg-green-50 rounded-md text-sm font-mono text-accent">**Standard:** Tensile strength and elongation after ageing must meet IS 5831 requirements.</div>
             </div>
         </div>
 
-        <div id="modal-smoke" class="test-modal hidden fixed inset-0 bg-black bg-opacity-50 dark:bg-opacity-75 flex items-center justify-center p-4">
-            <div class="bg-white dark:bg-gray-800 rounded-lg max-w-lg w-full p-6 relative">
-                <button class="modal-close absolute top-3 right-3 text-gray-600 dark:text-gray-300 hover:text-secondary text-2xl">&times;</button>
+        <div id="modal-smoke" class="test-modal hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-lg max-w-lg w-full p-6 relative">
+                <button class="modal-close absolute top-3 right-3 text-gray-600 hover:text-secondary text-2xl">&times;</button>
                 <h3 class="text-2xl font-bold text-secondary mb-3">💨 Smoke & Halogen Test</h3>
-                <p class="text-gray-700 dark:text-gray-300">For FR-LSH cables, this checks the density of smoke and the level of toxic halogen gas (like HCl) evolved during combustion.</p>
-                <div class="mt-4 p-3 bg-red-50 dark:bg-red-900 rounded-md text-sm font-mono text-secondary dark:text-red-300">**Standard:** Halogen acid gas evolution must not exceed 20% (IS 10810 Part 59).</div>
+                <p class="text-gray-700">For FR-LSH cables, this checks the density of smoke and the level of toxic halogen gas (like HCl) evolved during combustion.</p>
+                <div class="mt-4 p-3 bg-red-50 rounded-md text-sm font-mono text-secondary">**Standard:** Halogen acid gas evolution must not exceed 20% (IS 10810 Part 59).</div>
             </div>
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="mt-12 py-8 bg-gray-200 dark:bg-gray-800 text-center border-t dark:border-gray-700">
+    <footer class="mt-12 py-8 bg-gray-200 text-center border-t border-gray-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p class="text-gray-600 dark:text-gray-400">Copyright &copy; 2025 FCL Standards | All Rights Reserved.</p>
+            <p class="text-gray-600">Copyright &copy; 2025 FCL Standards | All Rights Reserved.</p>
             <p class="text-sm mt-2 text-primary font-medium">Made with ❤️ to simplify BIS learning</p>
             <div class="mt-4 space-x-4">
-                <a href="#hero" class="text-gray-600 dark:text-gray-400 hover:text-primary">Home</a>
-                <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-primary">Contact Us</a>
+                <a href="#hero" class="text-gray-600 hover:text-primary">Home</a>
+                <a href="#" class="text-gray-600 hover:text-primary">Contact Us</a>
             </div>
         </div>
     </footer>
-	<script>
-	document.addEventListener('DOMContentLoaded', function() {
-	  const btn = document.getElementById('downloadPdf');
-	  if (btn) {
-		btn.addEventListener('click', function(e) {
-		  e.preventDefault();
-		  window.print(); // Browser print dialog opens
-		});
-	  }
-	});
-	</script>
 </body>
 </html>
